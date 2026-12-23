@@ -75,3 +75,7 @@ A Chromium/Playwright browser smoke test then ran against the final packaged JAR
 - Zero uncaught browser JavaScript errors.
 
 Run `scripts/dashboard-smoke.cjs` optionally with Playwright against a fresh evaluation server (see script header). Screenshots from this run are located in docs/screenshots. Windows launcher and public/cloud deployment were not exercised on this Linux test environment. Earlier PostgreSQL load and SSE validation above were performed with the backend-only build; the full-stack release re-ran the Java integration suite and browser workflow locally.
+
+## Public Railway browser smoke (23 December 2026)
+
+After the participant deployed the project and configured Railway PostgreSQL references, both services showed online. The assistant opened the public dashboard, created isolated evaluation actors, placed order FF3E5A74, completed signed mock checkout, accepted the order in the kitchen, marked READY, accepted the dispatched offer, confirmed pickup, opened live tracking and observed rider location and ETA, asked grounded order support, and completed delivery. Public Swagger generated an HTTPS server URL after configuring forwarded headers. These are functional browser checks, not a production load test; no 300-order hosted benchmark, admin login on Railway, optional external AI key test, hosting uptime guarantee or restart-persistence test was performed.

@@ -2,7 +2,7 @@
 
 Implementation of the Tomato Live backend engineering brief: paid food orders, asynchronous nearest-rider dispatch, 30-second offers, rider capacity protection, live location and ETA tracking, grounded support, and the exact automated evaluation hooks.
 
-**All backend code is Java 21 + Spring Boot.** The optional black-box HTTP demo, mock payment sender, and load simulator are Python scripts; they are not part of the running Java backend. A packaged executable JAR and the complete Maven source are included. The bundled responsive HTML/CSS/JavaScript dashboard uses the same backend and is available at **http://localhost:8080/app**.
+**All backend code is Java 21 + Spring Boot.** The optional black-box HTTP demo, mock payment sender, and load simulator are Python scripts; they are not part of the running Java backend. The downloadable project archive includes a packaged JAR; the public GitHub repository contains Maven source and excludes compiled artifacts and local database files. The bundled responsive HTML/CSS/JavaScript dashboard uses the same backend and is available at **http://localhost:8080/app**.
 
 **Quick demo:** Stop the old server, extract this ZIP, double-click `start-demo.cmd` and open `http://localhost:8080/app`. Click Start demo. See the Browser dashboard section below for the full customer-to-rider workflow.
 
@@ -428,9 +428,9 @@ Each rider has exactly one current row, updated under a per-rider lock, with ind
 | G2 | Configurable moving-rider simulator |
 | Bonus | Batched route suggestion, rate limiting |
 
-Surge-aware assignment is not implemented; no frontend is needed for this backend assessment. The single guard row is a deliberately simple correctness-first choice suitable for this evaluation. For higher sustained multi-city volume, partition dispatch locks/queues by geography and implement deterministic per-order/per-rider locks, Redis GEO or PostGIS, broker/outbox and pub/sub SSE fanout, distributed rate limits, trusted menu pricing/refunds, and road/traffic ETA. The local demo load test cannot prove production capacity on a particular cloud plan.
+Surge-aware assignment is not implemented; a same-origin dashboard is provided for demonstration. The single guard row is a deliberately simple correctness-first choice suitable for this evaluation. For higher sustained multi-city volume, partition dispatch locks/queues by geography and implement deterministic per-order/per-rider locks, Redis GEO or PostGIS, broker/outbox and pub/sub SSE fanout, distributed rate limits, trusted menu pricing/refunds, and road/traffic ETA. The local demo load test cannot prove production capacity on a particular cloud plan.
 
-See TEST_RESULTS.md for actual local validation. Docker/cloud deployment and optional external AI key require account/environment verification.
+See TEST_RESULTS.md for actual local validation. The Railway deployment was later verified using a public browser smoke test with PostgreSQL; the optional external AI key and full cloud load test remain unverified.
 
 ## Browser dashboard (full-stack edition)
 
@@ -468,3 +468,30 @@ The sample menu is illustrative rather than a restaurant-managed inventory. Coor
 - POST /api/ui/mock-payments/{id} — evaluation-only mock payment for the authenticated owner; uses the existing signed payment handler.
 
 All original required routes remain intact. Static assets are in src/main/resources/static/app. Photo sources and licenses are in the dashboard's Photo credits page.
+
+
+## Submission quick reference
+
+- Live backend base URL: https://tomato-live-production-0d318f1c.up.railway.app
+- Live dashboard: https://tomato-live-production-0d318f1c.up.railway.app/app
+- OpenAPI docs: https://tomato-live-production-0d318f1c.up.railway.app/docs
+- Architecture, data model, trade-offs: [ARCHITECTURE.md](ARCHITECTURE.md)
+- Exact API test and simulator outcomes: [TEST_RESULTS.md](TEST_RESULTS.md)
+- Environment template: [.env.example](.env.example)
+
+### Test identities and access
+
+No fixed public login credentials are required. On the live dashboard click Start demo to provision isolated customer, restaurant, and two rider accounts. Switch roles with their session JWTs; do not copy someone else's tokens. Automated evaluators obtain the same test identities from POST /api/eval/actors. Mock payment is evaluation-only and does not charge real money. To test admin locally, set your own strong ADMIN_PASSWORD environment variable before server startup and sign in with username admin and that chosen password. Do not publish or share the deployed administrator password. The public evaluator can provision its test identities securely without admin access.
+
+The deployed service currently enables evaluation mode and uses the required public test webhook fixture. For non-evaluation use disable evaluation mode and rotate secrets. Set a stable random JWT_SECRET in Railway Variables to maintain sessions across restarts. Cloud uptime through the evaluation window depends on the hosting plan and available credits.
+
+### Feature status
+
+- M1–M6: implemented with role-based API validation, idempotency/state checks, indexed GPS, asynchronous transactional dispatch, SSE tracking, and verified signed mock payment.
+- M7: grounded order/delay tools and an optional model-assisted router; deterministic fallback verified live. Real external model requests require a privately configured API key and have not been tested on Railway.
+- G1/G2: integration race tests and configurable simulator provided; local validation documented.
+- Bonus: route batching suggestions and rate limiting implemented; surge-aware assignment not implemented.
+
+### AI usage log (transparent development record)
+
+The project was developed with substantial ChatGPT assistance. The assistant generated the initial Java implementation and tests, improved the local runnable package, implemented the frontend and demo integration, and proposed deployment instructions and architecture documentation. It also ran automated tests and verified the deployed demo workflow. The participant selected Java, provided and reviewed the requirements, ran the packaged project on Windows, demonstrated order placement/payment and completed delivery locally, created/pushed the repository and configured the Railway backend, database, public domain and evaluation settings with guidance. The participant should independently review and understand the code, test results, and design decisions before attesting to authorship or code understanding. No claim is made that the participant personally wrote every line. No private AI provider key was exposed or committed.
