@@ -1,0 +1,12 @@
+.env
+target/
+dist/
+data/
+*.mv.db
+*.trace.db
+*.log
+.idea/
+.vscode/
+*.iml
+__pycache__/
+.venv/

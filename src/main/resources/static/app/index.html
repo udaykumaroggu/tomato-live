@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomato Live — Food delivered, live.</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a href="/app" class="brand"><span class="brand-mark">t</span><span>tomato<span class="brand-live"> live</span></span></a>
+  <div class="roles" id="roles" aria-label="Switch role"></div>
+  <div class="header-right"><span id="connection" class="connection"><i></i> Connecting</span><button id="loginBtn" class="btn subtle">Sign in</button></div>
+</header>
+<div class="shell">
+<aside class="sidebar">
+  <div class="side-kicker">WORKSPACE</div><nav id="navigation"></nav>
+  <div class="sidebar-bottom"><div class="demo-note"><span class="demo-dot"></span><strong id="sessionLabel">Demo workspace</strong><p id="sessionHint">Start a demo to try the full delivery flow.</p><button id="demoBtn" class="btn primary block">Start demo</button></div><a href="/docs" target="_blank" rel="noopener" class="docs-link">API documentation ↗</a><a href="credits.html" class="docs-link">Photo credits</a></div>
+</aside>
+<main id="main" tabindex="-1"></main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="loginDialog"><form id="loginForm"><div class="dialog-title"><h2>Sign in</h2><button type="button" class="x" id="closeLogin" aria-label="Close">×</button></div><p class="muted">Use a provisioned Tomato Live account. Demo actors are available via Start demo.</p><label>Username<input name="username" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="btn primary block" type="submit">Sign in</button><button type="button" id="signOut" class="btn subtle block">Sign out this session</button></form></dialog>
+</body></html>
